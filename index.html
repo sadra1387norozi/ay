@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ایلین‌لند ✦ آرکید</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap">
+<style>
+:root{--ink:#16224a;--card:#ffffffb8;--line:#ffffffcc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#fde8ef;--card:#ffffff17;--line:#ffffff2a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;font-family:"Vazirmatn",Tahoma,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fde8ef,#dff0fb 55%,#c9d6f5) fixed;line-height:1.7;overflow-x:hidden}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:linear-gradient(160deg,#241c4a,#16224a 60%,#0f1733) fixed}}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:-1;animation:fl 14s ease-in-out infinite}
+.b1{width:300px;height:300px;background:#ffb7d0;top:-80px;right:-60px}
+.b2{width:340px;height:340px;background:#9fd0f7;bottom:-100px;left:-80px;animation-delay:-5s}
+.b3{width:220px;height:220px;background:#7d8fe0;top:45%;left:30%;opacity:.3;animation-delay:-9s}
+@keyframes fl{50%{transform:translate(40px,-50px) scale(1.15)}}
+main{max-width:520px;margin:auto;padding:18px 14px 50px}
+h1{font-size:clamp(40px,12vw,66px);font-weight:900;margin:6px 0 0;text-align:center;line-height:1.2;background:linear-gradient(90deg,#ff7aa8,#5a8be0,#16224a);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h1{background:linear-gradient(90deg,#ffb7d0,#9fd0f7);-webkit-background-clip:text;background-clip:text}}
+.tag{text-align:center;opacity:.75;margin:0 0 14px}
+.vibe{position:sticky;top:8px;z-index:10;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 14px;backdrop-filter:blur(14px);display:flex;align-items:center;gap:10px;font-weight:900}
+.vibe .m{flex:1;height:14px;border-radius:9px;background:#ffffff77;overflow:hidden}
+.vibe i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff9fc0,#7fb6ee);transition:width .4s;border-radius:9px}
+.tabs{display:flex;gap:8px;margin:14px 0;justify-content:center}
+.tabs button{flex:1;background:var(--card);color:var(--ink);border:1px solid var(--line);padding:10px 4px;font-size:15px}
+.tabs button.on{background:#16224a;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button.on{background:#ff9fc0;color:#16224a}}
+button{font-family:inherit;font-size:17px;font-weight:700;border:0;border-radius:99px;padding:12px 22px;background:#16224a;color:#fff;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.92)}
+button:focus-visible{outline:3px solid #6aa9e6;outline-offset:3px}
+.pn{display:none;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:18px;backdrop-filter:blur(10px);text-align:center}
+.pn.on{display:block;animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+h2{margin:0;font-size:24px;font-weight:900}
+.sub{margin:2px 0 10px;opacity:.75;font-size:15px}
+canvas{width:100%;border-radius:22px;display:block;touch-action:none;background:linear-gradient(#cfe8fb,#fde8ef)}
+.row{display:flex;justify-content:space-between;font-weight:900;margin-bottom:8px}
+.res{min-height:30px;font-weight:700;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.card{aspect-ratio:1;font-size:34px;padding:0;background:#ffffff;color:#16224a;border-radius:20px;box-shadow:0 4px 0 #b9c8ea;transition:transform .3s}
+.card.f{transform:rotateY(180deg) scale(1.05);background:#ffe3ee}
+.card.d{background:#d5f0dc;box-shadow:none}
+#bb{font-size:64px;transition:transform .25s}
+#bt{font-size:20px;font-weight:700;min-height:90px;margin:6px 0 12px}
+.conf{position:fixed;top:-40px;font-size:28px;pointer-events:none;animation:fall linear forwards;z-index:30}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,100px);background:#16224a;color:#fff;padding:12px 22px;border-radius:99px;font-weight:900;transition:transform .5s;z-index:40;white-space:nowrap}
+#toast.s{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<main>
+  <h1>ایلین‌لند</h1>
+  <p class="tag">سه تا بازی، یه عالمه خنده، صفر اخم</p>
+  <div class="vibe">حال‌سنج <div class="m"><i id="vm"></i></div><span id="lv">۰</span></div>
+  <div class="tabs" id="tabs">
+    <button class="on" data-p="0">🐎 پرش</button><button data-p="1">🍔 برج</button><button data-p="2">🧠 حافظه</button><button data-p="3">💖 حال</button>
+  </div>
+
+  <div class="pn on" id="p0">
+    <h2>اسب پرنده 🐎</h2><p class="sub">بزن تا بپره. از سنگ رد شو و قهوه جمع کن</p>
+    <div class="row"><span>امتیاز <b id="hs">0</b></span><span>رکورد <b id="hb">0</b></span></div>
+    <canvas id="c0" width="360" height="260"></canvas>
+    <div class="res" id="r0">آماده‌ای؟</div><button id="g0">شروع</button>
+  </div>
+
+  <div class="pn" id="p1">
+    <h2>برج برگر 🍔</h2><p class="sub">درست وقتی لایه رو بنداز که روی هم بیفته. بلندتر = خفن‌تر</p>
+    <div class="row"><span>طبقه <b id="bs">0</b></span><span>رکورد <b id="bbst">0</b></span></div>
+    <canvas id="c1" width="360" height="400"></canvas>
+    <div class="res" id="r1">بزن تا شروع بشه</div><button id="g1">شروع</button>
+  </div>
+
+  <div class="pn" id="p2">
+    <h2>حافظه‌ی ایلین 🧠</h2><p class="sub">جفت‌ها رو پیدا کن، با کمترین حرکت</p>
+    <div class="row"><span>حرکت <b id="mv">0</b></span><span>رکورد <b id="mb">-</b></span></div>
+    <div class="grid" id="gr"></div>
+    <button id="g2">دوباره بچین</button>
+  </div>
+
+  <div class="pn" id="p3">
+    <h2>دکمه‌ی حال خوب 💖</h2><p class="sub">هر بار یه چیز تازه</p>
+    <div id="bb">🍔</div><div id="bt">بزن ببین چی میاد</div>
+    <button id="bn">یه حال خوب بده</button>
+  </div>
+</main>
+<div id="toast"></div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},cl=function(x,a,b){return Math.max(a,Math.min(b,x))};
+  var fa=function(n){return String(n).replace(/\d/g,function(d){return"۰۱۲۳۴۵۶۷۸۹"[d]})};
+  function conf(n,em){em=em||["🎉","☕","🍔","🐎","🩷","💙","🚙"];
+    for(var i=0;i<n;i++)(function(i){setTimeout(function(){var s=document.createElement("span");s.className="conf";s.textContent=em[i%em.length];
+      s.style.left=Math.random()*100+"vw";s.style.animationDuration=(2+Math.random()*2)+"s";document.body.appendChild(s);setTimeout(function(){s.remove()},4500)},i*45)})(i)}
+  var pts=0,lvl=0,tt;
+  function toast(t){var e=$("toast");e.textContent=t;e.classList.add("s");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("s")},2200)}
+  function add(n){pts+=n;var l=Math.floor(pts/250);$("vm").style.width=(pts%250)/2.5+"%";
+    if(l>lvl){lvl=l;$("lv").textContent=fa(l);conf(35);toast("حالت رفت بالا! سطح "+fa(l)+" 🎉")}}
+  var cur=0,stop=[null,null,null];
+  document.querySelectorAll("#tabs button").forEach(function(b){b.addEventListener("click",function(){
+    document.querySelectorAll("#tabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+    document.querySelectorAll(".pn").forEach(function(x){x.classList.remove("on")});$("p"+b.dataset.p).classList.add("on");
+    if(stop[cur])stop[cur]();cur=+b.dataset.p})});
+
+  /* ---------- horse ---------- */
+  (function(){
+    var cv=$("c0"),x=cv.getContext("2d"),W=360,H=260,G=205,s,run=false,best=0,last=0;
+    function draw(){
+      x.clearRect(0,0,W,H);x.textAlign="center";x.textBaseline="bottom";
+      if(!s)s={hy:G,vy:0,ob:[],co:[],d:0,cn:0,spd:230,sp:1,cl:[40,200,320]};
+      s.cl.forEach(function(c,i){x.font="40px serif";x.globalAlpha=.6;x.fillText("☁️",c,60+i*22);x.globalAlpha=1});
+      x.fillStyle="#16224a";x.fillRect(0,G,W,H-G);x.fillStyle="#fde8ef";
+      for(var i=0;i<10;i++)x.fillRect(((i*60-(s.d*1.2)%60)+60)%420-30,G+26,30,4);
+      s.ob.forEach(function(o){x.font="40px serif";x.fillText("🪨",o.x,G+4)});
+      s.co.forEach(function(c){x.font="34px serif";x.fillText("☕",c.x,c.y)});
+      x.save();x.translate(70,s.hy+4);x.scale(-1,1);x.rotate(s.hy<G?-.2:Math.sin(s.d/9)*.06);x.font="58px serif";x.fillText("🐎",0,0);x.restore();
+    }
+    function jump(e){if(!run)return;if(e&&e.preventDefault)e.preventDefault();if(s.hy>=G){s.vy=-640}}
+    function loop(ts){
+      if(!run){draw();return}
+      var dt=Math.min(.04,(ts-last)/1000||0);last=ts;
+      s.spd=230+s.d/25;s.d+=s.spd*dt;s.vy+=1900*dt;s.hy=Math.min(G,s.hy+s.vy*dt);if(s.hy>=G)s.vy=0;
+      s.cl=s.cl.map(function(c){return c<-30?400:c-20*dt});
+      s.sp-=dt;if(s.sp<=0){s.sp=.9+Math.random()*.9-Math.min(.4,s.d/6000);
+        if(Math.random()<.65)s.ob.push({x:W+30});else s.co.push({x:W+30,y:G-40-Math.random()*70});
+        if(Math.random()<.3)s.co.push({x:W+90,y:G-110})}
+      s.ob.forEach(function(o){o.x-=s.spd*dt});s.co.forEach(function(c){c.x-=s.spd*dt});
+      s.ob=s.ob.filter(function(o){return o.x>-40});
+      var dead=s.ob.some(function(o){return Math.abs(o.x-70)<26&&s.hy>G-24});
+      s.co=s.co.filter(function(c){if(Math.abs(c.x-70)<30&&Math.abs(c.y-(s.hy-28))<38){s.cn++;return false}return c.x>-30});
+      var sc=Math.floor(s.d/10)+s.cn*10;$("hs").textContent=sc;draw();
+      if(dead){run=false;best=Math.max(best,sc);$("hb").textContent=best;$("g0").style.display="";$("g0").textContent="دوباره";
+        $("r0").textContent=(sc>150?"ایول! اسب افسانه‌ای 🏇":sc>60?"عالی دویدی 😍":"گرم شدی، دوباره!")+" ("+sc+")";add(Math.floor(sc/3));if(sc>150)conf(20);return}
+      requestAnimationFrame(loop);
+    }
+    cv.addEventListener("pointerdown",jump);
+    addEventListener("keydown",function(e){if(cur===0&&(e.code==="Space"||e.key==="ArrowUp"))jump(e)});
+    $("g0").addEventListener("click",function(){s=null;draw();run=true;last=performance.now();$("r0").textContent="بپر!";$("g0").style.display="none";requestAnimationFrame(loop)});
+    stop[0]=function(){run=false;$("g0").style.display="";$("g0").textContent="شروع"};draw();
+  })();
+
+  /* ---------- burger tower ---------- */
+  (function(){
+    var cv=$("c1"),x=cv.getContext("2d"),W=360,H=400,LH=28,cols=["#f2b45a","#7fc47a","#ffd34d","#8a4b32","#ff6b6b"],bl,m,run=false,best=0,last=0,cam=0,perf=0;
+    function reset(){bl=[{x:90,w:180,c:cols[0]}];m={x:0,w:180,d:1};cam=0;perf=0}
+    function draw(){
+      x.clearRect(0,0,W,H);
+      var n=bl.length,target=Math.max(0,n-8)*LH;cam+=(target-cam)*.15;
+      function Y(i){return H-50-i*LH+cam}
+      x.fillStyle="#16224a";x.fillRect(0,Y(-1)+LH-4,W,200);
+      bl.forEach(function(b,i){x.fillStyle=b.c;x.beginPath();x.roundRect(b.x,Y(i),b.w,LH-3,i===0?[4,4,12,12]:8);x.fill()});
+      if(run){x.fillStyle=cols[n%5];x.beginPath();x.roundRect(m.x,Y(n),m.w,LH-3,8);x.fill()}
+      x.font="30px serif";x.textAlign="center";x.fillText("🍔",bl[n-1].x+bl[n-1].w/2,Y(n-1)-8);
+    }
+    function loop(ts){
+      if(!run){draw();return}
+      var dt=Math.min(.04,(ts-last)/1000||0);last=ts;
+      m.x+=m.d*(160+bl.length*9)*dt;if(m.x<0){m.x=0;m.d=1}if(m.x+m.w>W){m.x=W-m.w;m.d=-1}
+      draw();requestAnimationFrame(loop);
+    }
+    function drop(e){if(!run)return;if(e&&e.preventDefault)e.preventDefault();
+      var t=bl[bl.length-1],o=Math.min(t.x+t.w,m.x+m.w)-Math.max(t.x,m.x);
+      if(o<=0){run=false;var h=bl.length-1;best=Math.max(best,h);$("bbst").textContent=best;$("g1").style.display="";$("g1").textContent="دوباره";
+        $("r1").textContent=(h>=15?"برج افسانه‌ای! 🏗️":h>=8?"برج خفنیه 😍":"اولین تلاش، بعدی بهتره!")+" ("+h+" طبقه)";add(h*5+perf*3);if(h>=12)conf(25);draw();return}
+      var nb;if(Math.abs(m.x-t.x)<7){nb={x:t.x,w:t.w};perf++;toast("عالی! ✨")}else nb={x:Math.max(t.x,m.x),w:o};
+      nb.c=cols[bl.length%5];bl.push(nb);m.w=nb.w;$("bs").textContent=bl.length-1;
+    }
+    cv.addEventListener("pointerdown",drop);
+    addEventListener("keydown",function(e){if(cur===1&&e.code==="Space")drop(e)});
+    $("g1").addEventListener("click",function(){reset();$("bs").textContent=0;run=true;last=performance.now();$("r1").textContent="بزن تا لایه بیفته";$("g1").style.display="none";requestAnimationFrame(loop)});
+    stop[1]=function(){run=false;$("g1").style.display="";$("g1").textContent="شروع"};reset();draw();
+  })();
+
+  /* ---------- memory ---------- */
+  (function(){
+    var em=["🍔","☕","🐎","🚙","🩷","💙"],open=[],lock=false,mv=0,found=0,best=0;
+    function build(){
+      var a=em.concat(em).sort(function(){return Math.random()-.5}),g=$("gr");g.innerHTML="";mv=0;found=0;open=[];$("mv").textContent=0;
+      a.forEach(function(e){var b=document.createElement("button");b.className="card";b.textContent="❔";b.dataset.e=e;
+        b.addEventListener("click",function(){
+          if(lock||b.classList.contains("f")||b.classList.contains("d"))return;
+          b.classList.add("f");b.textContent=e;open.push(b);
+          if(open.length===2){mv++;$("mv").textContent=mv;lock=true;
+            if(open[0].dataset.e===open[1].dataset.e){open.forEach(function(c){c.classList.remove("f");c.classList.add("d")});open=[];lock=false;found++;
+              if(found===6){best=best?Math.min(best,mv):mv;$("mb").textContent=best;conf(40);toast("همه رو پیدا کردی! 🎊");add(Math.max(10,60-mv*3))}}
+            else setTimeout(function(){open.forEach(function(c){c.classList.remove("f");c.textContent="❔"});open=[];lock=false},700)}
+        });g.appendChild(b)});
+    }
+    $("g2").addEventListener("click",build);build();
+  })();
+
+  /* ---------- vibes ---------- */
+  var L=[["🍔","امروز یه برگر بزرگ لایقت بود، حتی اگه فقط تو خیال باشه"],["☕","قهوه‌ی تو باید همیشه داغ و درست باشه، مثل حال خودت"],["🐎","مثل اسب قوی‌ای، فقط یه ذره آروم‌تر برو و از مسیر لذت ببر"],["🚙","هر جا بخوای، جی‌کلاس‌وار و بی‌ترس می‌رسی"],["🩷","دنیا یه ذره قشنگ‌تره وقتی تو بخندی"],["💙","یادت باشه امروز هم یه کار خوب کردی، حتی اگه کوچیک بود"],["✨","یه نفس عمیق بکش، قرار نیست همه‌چی همین الان درست بشه"],["🌧️","بارون که بیاد فقط یه بهونه‌ست برای قهوه"],["🍟","سیب‌زمینی کنار برگر بهترین شریکه، مثل دوست خوب کنار تو"],["😄","لبخند بزن، حتی اگه الکی باشه، بعدش واقعی می‌شه"]],li=-1;
+  $("bn").addEventListener("click",function(){
+    var n;do{n=Math.floor(Math.random()*L.length)}while(n===li);li=n;
+    $("bb").textContent=L[n][0];$("bb").style.transform="scale(1.4) rotate(-8deg)";setTimeout(function(){$("bb").style.transform=""},250);
+    $("bt").textContent=L[n][1];conf(8,[L[n][0],"🩷","💙"]);add(2);
+  });
+  if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(a,b,c,d){this.rect(a,b,c,d)};
+})();
+</script>
+</body>
+</html>
